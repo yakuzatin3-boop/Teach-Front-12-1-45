@@ -1,38 +1,127 @@
 import React from 'react'
-import { useProduct } from '../context/Productcontext'
-import Productcard from '../component/product/Productcard';
-import Herosection from '../component/home/Herosection';
-import { ProductData } from '../data/ProductData';
-import Feature from '../component/home/Feature';
+import { ProductData } from '../data/ProductData'
+import Productcard from '../component/product/Productcard'
+import Herosection from '../component/home/Herosection'
+import Feature from '../component/home/Feature'
 
 function HomePage() {
-  const flashsale = ProductData.filter((item)=>item.flashsale === true).slice(0,4);
-  const bestseller = ProductData.filter((item)=>item.bestseller === true).slice(0, 4)
+  const flashsale = ProductData
+    .filter((item) => item.flashsale === true)
+    .slice(0, 4)
+
+  const bestseller = ProductData
+    .filter((item) => item.bestseller === true)
+    .slice(0, 4)
+
   return (
-    <div className='m-0 p-0 bg-gray-100'>
-      <Herosection/>
-    <h1 className='text-center text-4xl mt-4 text-orange-600 font-extrabold'>Feature of Our Techshop</h1>
-      <div className='m-auto w-7xl'>
-    
-      <Feature/>
-      <h1 className='text-4xl font-extrabold  mb-4'>Flashsale Product</h1>
-      <div className='grid md:grid-cols-3 lg:grid-cols-4 gap-2'>
-        
-        {flashsale.map((item)=>(
-            <Productcard key={item.id} product={item}/>
-        ))};
-      </div>
-      <h1 className='text-4xl font-extrabold  mb-4'>Bestsaller Product</h1>
-      <div className='grid md:grid-cols-3 lg:grid-cols-4 gap-2'>
-        
-        {bestseller.map((item)=>(
-            <Productcard key={item.id} product={item}/>
-        ))};
-      </div>
-      <div>
+    <div className="m-0 p-0 bg-gray-100 min-h-screen">
+
+      {/* Hero Section */}
+      <Herosection />
+
+      {/* Main Container */}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Feature Title */}
+        <h1 className="
+          text-center
+          text-2xl
+          sm:text-3xl
+          md:text-4xl
+          mt-6
+          mb-6
+          text-orange-600
+          font-extrabold
+        ">
+          Feature of Our Techshop
+        </h1>
+
+        {/* Features */}
+        <Feature />
+
+        {/* Flash Sale */}
+        <section className="mt-8 sm:mt-10">
+
+          <div className="flex items-center justify-between mb-4">
+            <h1 className="
+              text-2xl
+              sm:text-3xl
+              md:text-4xl
+              font-extrabold
+            ">
+              Flash Sale
+            </h1>
+
+            <button className="
+              text-sm
+              sm:text-base
+              text-orange-600
+              font-semibold
+              hover:text-orange-700
+            ">
+              View All
+            </button>
+          </div>
+
+          <div className="
+            grid
+            grid-cols-1
+            sm:grid-cols-2
+            lg:grid-cols-4
+            gap-4
+          ">
+            {flashsale.map((item) => (
+              <Productcard
+                key={item.id}
+                product={item}
+              />
+            ))}
+          </div>
+
+        </section>
+
+        {/* Bestseller */}
+        <section className="mt-10 sm:mt-14 pb-10">
+
+          <div className="flex items-center justify-between mb-4">
+            <h1 className="
+              text-2xl
+              sm:text-3xl
+              md:text-4xl
+              font-extrabold
+            ">
+              Bestseller Products
+            </h1>
+
+            <button className="
+              text-sm
+              sm:text-base
+              text-orange-600
+              font-semibold
+              hover:text-orange-700
+            ">
+              View All
+            </button>
+          </div>
+
+          <div className="
+            grid
+            grid-cols-1
+            sm:grid-cols-2
+            lg:grid-cols-4
+            gap-4
+          ">
+            {bestseller.map((item) => (
+              <Productcard
+                key={item.id}
+                product={item}
+              />
+            ))}
+          </div>
+
+        </section>
 
       </div>
-    </div>
     </div>
   )
 }
