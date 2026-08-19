@@ -23,9 +23,7 @@ function HomePage() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Feature Title */}
-        
-
-
+        <div className='bg-amber-700 text-white'><h1 className='text-6xl'>Hello from user clone</h1></div>
         {/* Flash Sale */}
         <section className="mt-8 sm:mt-10">
 
