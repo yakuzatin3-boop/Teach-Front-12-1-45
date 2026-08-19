@@ -12,7 +12,7 @@ function HomePage() {
   const bestseller = ProductData
     .filter((item) => item.bestseller === true)
     .slice(0, 4)
-
+                        // Project Zin
   return (
     <div className="m-0 p-0 bg-gray-100 min-h-screen">
 
@@ -23,21 +23,8 @@ function HomePage() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Feature Title */}
-        <h1 className="
-          text-center
-          text-2xl
-          sm:text-3xl
-          md:text-4xl
-          mt-6
-          mb-6
-          text-orange-600
-          font-extrabold
-        ">
-          Feature of Our Techshop
-        </h1>
+        
 
-        {/* Features */}
-        <Feature />
 
         {/* Flash Sale */}
         <section className="mt-8 sm:mt-10">
@@ -120,7 +107,21 @@ function HomePage() {
           </div>
 
         </section>
-
+<h1 className="
+          text-center
+          text-2xl
+          sm:text-3xl
+          md:text-4xl
+          mt-6
+          mb-6
+          text-orange-600
+          font-extrabold
+        ">
+          Feature of Our Techshop
+        </h1>
+        
+        {/* Features */}
+        <Feature />
       </div>
     </div>
   )
