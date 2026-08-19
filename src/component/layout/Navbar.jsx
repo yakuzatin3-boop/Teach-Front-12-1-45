@@ -1,4 +1,5 @@
-import React from "react";
+
+import React, { useState } from "react";
 import {
   FaSearch,
   FaShoppingCart,
@@ -6,39 +7,103 @@ import {
   FaUser,
   FaBars,
   FaTimes,
+  FaChevronDown,
 } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 
 function Navbar() {
-  const [openMenu, setOpenMenu] = React.useState(false);
+  const [openMenu, setOpenMenu] = useState(false);
+  const [search, setSearch] = useState("");
+
+  const navigate = useNavigate();
+
+  const categories = [
+    {
+      name: "Laptops",
+      path: "/category/laptop",
+    },
+    {
+      name: "Smartphones",
+      path: "/category/smartphone",
+    },
+    {
+      name: "Tablets",
+      path: "/category/tablet",
+    },
+    {
+      name: "Monitors",
+      path: "/category/monitor",
+    },
+    {
+      name: "Accessories",
+      path: "/category/accessories",
+    },
+  ];
+
+  const handleSearch = (e) => {
+    e?.preventDefault();
+
+    if (!search.trim()) return;
+
+    navigate(`/products?search=${encodeURIComponent(search.trim())}`);
+
+    setSearch("");
+    setOpenMenu(false);
+  };
+
+  const closeMobileMenu = () => {
+    setOpenMenu(false);
+  };
+
+  const navLinkClass = ({ isActive }) =>
+    `relative transition duration-200 ${
+      isActive
+        ? "font-semibold text-blue-400"
+        : "text-gray-300 hover:text-blue-400"
+    }`;
 
   return (
-    <nav className="w-full bg-gray-900 text-white shadow-lg">
-      {/* Main Navbar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-6 py-4">
+    <nav className="sticky top-0 z-50 w-full bg-gray-950 text-white shadow-lg">
+      {/* =========================
+          TOP NAVBAR
+      ========================== */}
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-4 sm:px-6">
 
         {/* Logo */}
-        <Link to="/" className="shrink-0">
-          <h1 className="text-2xl font-bold">
+        <Link
+          to="/"
+          onClick={closeMobileMenu}
+          className="shrink-0"
+        >
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
             <span className="text-blue-500">Tech</span>
             <span className="text-white">Shop</span>
           </h1>
         </Link>
 
-        {/* Search */}
-        <div className="hidden flex-1 md:block">
-          <div className="mx-auto flex max-w-2xl items-center overflow-hidden rounded-lg bg-white">
+        {/* Desktop Search */}
+        <form
+          onSubmit={handleSearch}
+          className="mx-auto hidden max-w-2xl flex-1 md:flex"
+        >
+          <div className="flex w-full overflow-hidden rounded-xl bg-white shadow-sm">
+
             <input
               type="text"
-              placeholder="Search products..."
-              className="w-full px-4 py-3 text-gray-700 outline-none"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search products, brands..."
+              className="w-full px-4 py-3 text-sm text-gray-800 outline-none"
             />
 
-            <button className="bg-blue-600 px-5 py-3 transition hover:bg-blue-700">
+            <button
+              type="submit"
+              className="flex items-center justify-center bg-blue-600 px-6 text-white transition hover:bg-blue-700"
+            >
               <FaSearch />
             </button>
           </div>
-        </div>
+        </form>
 
         {/* Desktop Actions */}
         <div className="hidden items-center gap-5 md:flex">
@@ -46,11 +111,12 @@ function Navbar() {
           {/* Wishlist */}
           <Link
             to="/wishlist"
-            className="relative transition hover:text-blue-400"
+            className="group relative"
+            title="Wishlist"
           >
-            <FaHeart className="text-xl" />
+            <FaHeart className="text-xl transition group-hover:text-red-400" />
 
-            <span className="absolute -right-3 -top-3 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs">
+            <span className="absolute -right-3 -top-3 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[11px] font-semibold">
               2
             </span>
           </Link>
@@ -58,19 +124,20 @@ function Navbar() {
           {/* Cart */}
           <Link
             to="/cart"
-            className="relative transition hover:text-blue-400"
+            className="group relative"
+            title="Shopping Cart"
           >
-            <FaShoppingCart className="text-xl" />
+            <FaShoppingCart className="text-xl transition group-hover:text-blue-400" />
 
-            <span className="absolute -right-3 -top-3 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-xs">
+            <span className="absolute -right-3 -top-3 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[11px] font-semibold">
               3
             </span>
           </Link>
 
-          {/* Login */}
+          {/* User */}
           <Link
             to="/login"
-            className="flex items-center gap-2 rounded-lg border border-gray-600 px-4 py-2 transition hover:border-blue-500 hover:bg-blue-600"
+            className="flex items-center gap-2 rounded-xl border border-gray-700 px-4 py-2.5 text-sm font-medium transition hover:border-blue-500 hover:bg-blue-600"
           >
             <FaUser />
             <span>Login</span>
@@ -79,148 +146,195 @@ function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
           onClick={() => setOpenMenu(!openMenu)}
-          className="text-xl md:hidden"
+          className="ml-auto rounded-lg p-2 text-xl transition hover:bg-gray-800 md:hidden"
+          aria-label="Toggle menu"
         >
           {openMenu ? <FaTimes /> : <FaBars />}
         </button>
       </div>
 
-      {/* Search Mobile */}
-      <div className="px-6 pb-4 md:hidden">
-        <div className="flex overflow-hidden rounded-lg bg-white">
-          <input
-            type="text"
-            placeholder="Search products..."
-            className="w-full px-4 py-3 text-gray-700 outline-none"
-          />
+      {/* =========================
+          MOBILE SEARCH
+      ========================== */}
+      <div className="px-4 pb-4 sm:px-6 md:hidden">
+        <form onSubmit={handleSearch}>
+          <div className="flex overflow-hidden rounded-xl bg-white">
 
-          <button className="bg-blue-600 px-5 text-white">
-            <FaSearch />
-          </button>
-        </div>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search products..."
+              className="w-full px-4 py-3 text-sm text-gray-800 outline-none"
+            />
+
+            <button
+              type="submit"
+              className="bg-blue-600 px-5 text-white transition hover:bg-blue-700"
+            >
+              <FaSearch />
+            </button>
+          </div>
+        </form>
       </div>
 
-      {/* Category Navigation */}
+      {/* =========================
+          DESKTOP NAVIGATION
+      ========================== */}
       <div className="hidden border-t border-gray-800 md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-8 px-6 py-3 text-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-7 px-6 py-3">
 
-          <Link
+          <NavLink
             to="/"
-            className="transition hover:text-blue-400"
+            className={navLinkClass}
           >
             Home
-          </Link>
+          </NavLink>
 
-          <Link
+          <NavLink
             to="/products"
-            className="transition hover:text-blue-400"
+            className={navLinkClass}
           >
             All Products
-          </Link>
+          </NavLink>
 
-          <Link
-            to="/category/laptop"
-            className="transition hover:text-blue-400"
-          >
-            Laptops
-          </Link>
+          {/* Categories */}
+          <div className="group relative">
 
-          <Link
-            to="/category/smartphone"
-            className="transition hover:text-blue-400"
-          >
-            Smartphones
-          </Link>
+            <button className="flex items-center gap-2 text-gray-300 transition hover:text-blue-400">
+              Categories
+              <FaChevronDown className="text-xs transition group-hover:rotate-180" />
+            </button>
 
-          <Link
-            to="/category/tablet"
-            className="transition hover:text-blue-400"
-          >
-            Tablets
-          </Link>
+            <div className="invisible absolute left-1/2 top-full w-52 -translate-x-1/2 translate-y-2 rounded-xl border border-gray-700 bg-gray-900 p-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
 
-          <Link
-            to="/category/monitor"
-            className="transition hover:text-blue-400"
-          >
-            Monitors
-          </Link>
+              {categories.map((category) => (
+                <NavLink
+                  key={category.path}
+                  to={category.path}
+                  className="block rounded-lg px-4 py-2.5 text-sm text-gray-300 transition hover:bg-gray-800 hover:text-blue-400"
+                >
+                  {category.name}
+                </NavLink>
+              ))}
 
-          <Link
-            to="/category/accessories"
-            className="transition hover:text-blue-400"
-          >
-            Accessories
-          </Link>
+            </div>
+          </div>
 
-          <Link
+          {/* Flash Sale */}
+          <NavLink
             to="/flash-sale"
-            className="font-semibold text-red-400 transition hover:text-red-300"
+            className={({ isActive }) =>
+              `rounded-lg px-3 py-1.5 font-semibold transition ${
+                isActive
+                  ? "bg-red-500 text-white"
+                  : "text-red-400 hover:bg-red-500/10 hover:text-red-300"
+              }`
+            }
           >
-            🔥 Flash Sale
-          </Link>
+            Flash Sale
+          </NavLink>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* =========================
+          MOBILE MENU
+      ========================== */}
       {openMenu && (
-        <div className="border-t border-gray-800 px-6 py-5 md:hidden">
+        <div className="border-t border-gray-800 bg-gray-950 px-4 py-5 md:hidden">
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
 
-            <Link to="/" className="hover:text-blue-400">
+            <NavLink
+              to="/"
+              onClick={closeMobileMenu}
+              className="rounded-lg px-3 py-3 text-gray-300 transition hover:bg-gray-800 hover:text-blue-400"
+            >
               Home
-            </Link>
+            </NavLink>
 
-            <Link to="/products" className="hover:text-blue-400">
+            <NavLink
+              to="/products"
+              onClick={closeMobileMenu}
+              className="rounded-lg px-3 py-3 text-gray-300 transition hover:bg-gray-800 hover:text-blue-400"
+            >
               All Products
-            </Link>
+            </NavLink>
 
-            <Link to="/category/laptop" className="hover:text-blue-400">
-              Laptops
-            </Link>
+            {/* Mobile Categories */}
+            <div className="mt-2 border-t border-gray-800 pt-3">
 
-            <Link to="/category/smartphone" className="hover:text-blue-400">
-              Smartphones
-            </Link>
+              <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                Categories
+              </p>
 
-            <Link to="/category/tablet" className="hover:text-blue-400">
-              Tablets
-            </Link>
+              {categories.map((category) => (
+                <NavLink
+                  key={category.path}
+                  to={category.path}
+                  onClick={closeMobileMenu}
+                  className="block rounded-lg px-3 py-3 text-gray-300 transition hover:bg-gray-800 hover:text-blue-400"
+                >
+                  {category.name}
+                </NavLink>
+              ))}
 
-            <Link to="/category/monitor" className="hover:text-blue-400">
-              Monitors
-            </Link>
+            </div>
 
-            <Link to="/category/accessories" className="hover:text-blue-400">
-              Accessories
-            </Link>
-
-            <Link
-              to="/wishlist"
-              className="flex items-center gap-3"
+            {/* Flash Sale */}
+            <NavLink
+              to="/flash-sale"
+              onClick={closeMobileMenu}
+              className="mt-2 rounded-lg px-3 py-3 font-semibold text-red-400 transition hover:bg-red-500/10"
             >
-              <FaHeart />
-              Wishlist
-            </Link>
+              🔥 Flash Sale
+            </NavLink>
 
-            <Link
-              to="/cart"
-              className="flex items-center gap-3"
-            >
-              <FaShoppingCart />
-              Cart
-            </Link>
+            {/* Mobile Actions */}
+            <div className="mt-3 border-t border-gray-800 pt-3">
 
-            <Link
-              to="/login"
-              className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2"
-            >
-              <FaUser />
-              Login
-            </Link>
+              <Link
+                to="/wishlist"
+                onClick={closeMobileMenu}
+                className="flex items-center justify-between rounded-lg px-3 py-3 transition hover:bg-gray-800"
+              >
+                <span className="flex items-center gap-3">
+                  <FaHeart className="text-red-400" />
+                  Wishlist
+                </span>
 
+                <span className="rounded-full bg-red-500 px-2 py-0.5 text-xs">
+                  2
+                </span>
+              </Link>
+
+              <Link
+                to="/cart"
+                onClick={closeMobileMenu}
+                className="flex items-center justify-between rounded-lg px-3 py-3 transition hover:bg-gray-800"
+              >
+                <span className="flex items-center gap-3">
+                  <FaShoppingCart className="text-blue-400" />
+                  Cart
+                </span>
+
+                <span className="rounded-full bg-blue-500 px-2 py-0.5 text-xs">
+                  3
+                </span>
+              </Link>
+
+              <Link
+                to="/login"
+                onClick={closeMobileMenu}
+                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-medium transition hover:bg-blue-700"
+              >
+                <FaUser />
+                Login
+              </Link>
+
+            </div>
           </div>
         </div>
       )}
