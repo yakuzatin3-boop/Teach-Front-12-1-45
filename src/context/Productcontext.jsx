@@ -8,7 +8,7 @@ export const ProductProvider = ({ children }) => {
   const [product, setProduct] = useState(ProductData);
   const [selectBrand, setselectBrand] = useState("All");
   const [selectcategory, setselectCategory] = useState("All");
-
+// Clone project
   const filterProduct = useMemo(() => {
     return product.filter((item) => {
       const Brand = selectBrand === "All" || selectBrand === item.brand;
